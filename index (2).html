@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لندا 🎁</title>
+    <style>
+        /* إعدادات عامة */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* يمنع ظهور شريط التمرير */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* --- شاشة الدخول (البيضاء) --- */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100; /* عشان تفضل فوق */
+            transition: opacity 1s ease, visibility 1s; /* أنيميشن للاختفاء */
+        }
+
+        #login-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #login-screen h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        #name-input {
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 300px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #name-input:focus {
+            border-color: #ff4d4d;
+            outline: none;
+        }
+
+        #start-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #start-btn:hover {
+            background-color: #ff1a1a;
+        }
+
+        /* --- الشاشة الرئيسية (الحمراء ومطر القلوب) --- */
+        #main-screen {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: #b30000; /* خلفية حمراء غامقة شيك */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            visibility: hidden; /* مخفية في البداية */
+        }
+
+        #main-screen.visible {
+            visibility: visible;
+        }
+
+        /* الجملة الذهبية */
+        .wishing-text {
+            color: #ffd700; /* لون ذهبي */
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5); /* ظل للكلام */
+            z-index: 10; /* فوق القلوب */
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 1.5s ease 1s; /* أنيميشن ظهور */
+        }
+
+        #main-screen.visible .wishing-text {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @media (max-width: 600px) {
+            .wishing-text { font-size: 2rem; padding: 20px; }
+        }
+
+        /* --- أنيميشن مطر القلوب --- */
+        .heart {
+            position: absolute;
+            color: white;
+            font-size: 20px;
+            user-select: none;
+            top: -50px; /* بتبدأ من فوق الشاشة */
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg); /* بتنزل لتحت وبتلف */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>اكتب الاسم يا دكتوه ✍️</h2>
+        <input type="text" id="name-input" placeholder="اسم العميل أو أختك الغالية">
+        <button id="start-btn">افتح المفاجأة ✨</button>
+    </div>
+
+    <div id="main-screen">
+        <div class="wishing-text">ندا كل سنه وانتي طيبه🎓🤍</div>
+    </div>
+
+    <script>
+        // --- عناصر الشاشة ---
+        const loginScreen = document.getElementById('login-screen');
+        const mainScreen = document.getElementById('main-screen');
+        const startBtn = document.getElementById('start-btn');
+        const nameInput = document.getElementById('name-input');
+
+        // --- وظيفة زر البداية ---
+        startBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            if (name) {
+                // تخفية شاشة الدخول وإظهار الرئيسية
+                loginScreen.classList.add('hidden');
+                mainScreen.classList.add('visible');
+                
+                // بدء مطر القلوب
+                setInterval(createHeart, 100); // قلب جديد كل 100 مللي ثانية
+            } else {
+                alert('اكتب الاسم الأول يا دكتوره 😉');
+            }
+        });
+
+        // --- وظيفة إنشاء القلوب وسقوطها ---
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = '🤍'; // قلب أبيض
+            
+            // مكان عشوائي على عرض الشاشة
+            heart.style.left = Math.random() * 100 + 'vw';
+            
+            // حجم عشوائي للقلوب
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            // سرعة سقوط عشوائية (بين 2 إلى 5 ثواني)
+            const duration = Math.random() * 3 + 2;
+            heart.style.animationDuration = duration + 's';
+            
+            // شفافية عشوائية
+            heart.style.opacity = Math.random() * 0.5 + 0.5;
+
+            mainScreen.appendChild(heart);
+
+            // حذف القلب بعد ما ينزل عشان المتصفح ما يتقلش
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
